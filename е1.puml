@@ -1,0 +1,88 @@
+@startuml
+class org.task2.Main {
++ {static} void main(String[])
+}
+
+class org.task2.BFSIterator {
+- Queue<Component> queue
++ boolean hasNext()
++ Component next()
+}
+
+
+interface org.task2.Iterator {
+~ boolean hasNext()
+~ Component next()
+}
+
+class org.task2.Composite {
+- List<Component> children
++ void add(Component)
++ void remove(Component)
++ List<Component> getChildren()
++ Iterator createIterator(String)
+}
+
+
+class org.task1.DocumentGroup {
+- List<DocumentElement> children
+- String name
++ void addElement(DocumentElement)
++ List<DocumentElement> getChildren()
++ DocumentGroup clone()
++ DocumentGroup deepClone()
++ void display(String)
+}
+
+
+class org.task2.Leaf {
++ void add(Component)
++ void remove(Component)
++ Iterator createIterator(String)
+}
+
+class org.task2.DFSIterator {
+- Stack<Component> stack
++ boolean hasNext()
++ Component next()
+}
+
+
+abstract class org.task1.DocumentElement {
++ DocumentElement clone()
++ {abstract}DocumentElement deepClone()
++ {abstract}void display(String)
+}
+
+abstract class org.task2.Component {
+# String name
++ String getName()
++ {abstract}void add(Component)
++ {abstract}void remove(Component)
++ {abstract}Iterator createIterator(String)
+}
+
+
+class org.task1.TextBlock {
+- String text
++ void setText(String)
++ TextBlock clone()
++ TextBlock deepClone()
++ void display(String)
+}
+
+
+class org.task1.Main {
++ {static} void main(String[])
+}
+
+
+
+org.task2.Iterator <|.. org.task2.BFSIterator
+org.task2.Component <|-- org.task2.Composite
+org.task1.DocumentElement <|-- org.task1.DocumentGroup
+org.task2.Component <|-- org.task2.Leaf
+org.task2.Iterator <|.. org.task2.DFSIterator
+org.task1.Cloneable <|.. org.task1.DocumentElement
+org.task1.DocumentElement <|-- org.task1.TextBlock
+@enduml
